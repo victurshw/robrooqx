@@ -1,18 +1,18 @@
 #pragma once
 #include <cstdint>
 
-inline constexpr const char* kRobloxVersion = "version-2c6fd5e09aaf4cfa";
+inline constexpr const char* kRobloxVersion = "version-a6be0dc9d0dd480e";
 
 struct TaskScheduler {
-    inline static constexpr uintptr_t Pointer = 0x8DA5D98;
+    inline static constexpr uintptr_t Pointer = 0x8F17A58;
     inline static constexpr uintptr_t JobStart = 0xC8;
     inline static constexpr uintptr_t JobEnd = 0xD0;
     inline static constexpr uintptr_t JobName = 0x18;
-    inline static constexpr uintptr_t MaxFPS = 0xB0;
+    inline static constexpr uintptr_t MaxFPS = 0x1000;
 };
 
 struct VisualEngine {
-    inline static constexpr uintptr_t Pointer = 0x8896B98;
+    inline static constexpr uintptr_t Pointer = 0x8A07518;
     inline static constexpr uintptr_t Dimensions = 0xB10;
     inline static constexpr uintptr_t ViewMatrix = 0x1B0;
     inline static constexpr uintptr_t RenderView = 0xC50;
@@ -20,7 +20,7 @@ struct VisualEngine {
 };
 
 struct FakeDataModel {
-    inline static constexpr uintptr_t Pointer = 0x8E16368;
+    inline static constexpr uintptr_t Pointer = 0x8F64F10;
     inline static constexpr uintptr_t RealDataModel = 0x1F8;
 };
 
@@ -77,9 +77,9 @@ struct HandleAdornment {
 };
 
 struct DataModel {
-    inline static constexpr uintptr_t PlaceId = 0x1A0;
-    inline static constexpr uintptr_t GameId = 0x198;
-    inline static constexpr uintptr_t CreatorId = 0x190;
+    inline static constexpr uintptr_t PlaceId = 0x0;
+    inline static constexpr uintptr_t GameId = 0x0;
+    inline static constexpr uintptr_t CreatorId = 0x0;
     inline static constexpr uintptr_t GameLoaded = 0x5B8;
     inline static constexpr uintptr_t JobId = 0x108;
     inline static constexpr uintptr_t Workspace = 0x168;
@@ -89,12 +89,12 @@ struct DataModel {
     inline static constexpr uintptr_t ToRenderView1 = 0x1D8;
     inline static constexpr uintptr_t ToRenderView2 = 0x8;
     inline static constexpr uintptr_t ToRenderView3 = 0x28;
-    inline static constexpr uintptr_t PrimitiveCount = 0x430;
+    inline static constexpr uintptr_t PrimitiveCount = 0x1A5;
 };
 
 struct RunService {
-    inline static constexpr uintptr_t HeartbeatTask = 0x28E38;
-    inline static constexpr uintptr_t HeartbeatFPS = 0xBE;
+    inline static constexpr uintptr_t HeartbeatTask = 0x1F8;
+    inline static constexpr uintptr_t HeartbeatFPS = 0xDC;
 };
 
 struct RenderJob {
@@ -104,18 +104,18 @@ struct RenderJob {
 };
 
 struct Workspace {
-    inline static constexpr uintptr_t World = 0x3F8;
-    inline static constexpr uintptr_t ReadOnlyGravity = 0x9C8;
-    inline static constexpr uintptr_t DistributedGameTime = 0x4C0;
-    inline static constexpr uintptr_t CurrentCamera = 0x4A0;
+    inline static constexpr uintptr_t World = 0x408;
+    inline static constexpr uintptr_t ReadOnlyGravity = 0x9F8;
+    inline static constexpr uintptr_t DistributedGameTime = 0x4C8;
+    inline static constexpr uintptr_t CurrentCamera = 0x4A8;
 };
 
 struct World {
-    inline static constexpr uintptr_t Gravity = 0x218;
-    inline static constexpr uintptr_t worldStepsPerSec = 0x868;
-    inline static constexpr uintptr_t FallenPartsDestroyHeight = 0x20C;
-    inline static constexpr uintptr_t AirProperties = 0x230;
-    inline static constexpr uintptr_t Primitives = 0x2A0;
+    inline static constexpr uintptr_t Gravity = 0x210;
+    inline static constexpr uintptr_t worldStepsPerSec = 0x870;
+    inline static constexpr uintptr_t FallenPartsDestroyHeight = 0x204;
+    inline static constexpr uintptr_t AirProperties = 0x228;
+    inline static constexpr uintptr_t Primitives = 0x298;
 };
 
 struct AirProperties {
@@ -130,7 +130,7 @@ struct Terrain {
     inline static constexpr uintptr_t WaterWaveSize = 0x1E8;
     inline static constexpr uintptr_t WaterWaveSpeed = 0x1EC;
     inline static constexpr uintptr_t WaterColor = 0x1C8;
-    inline static constexpr uintptr_t MaterialColors = 0x4A0;
+    inline static constexpr uintptr_t MaterialColors = 0x4A8;
 };
 
 struct MaterialColors {
@@ -169,7 +169,7 @@ struct Sound {
 };
 
 struct SpawnLocation {
-    inline static constexpr uintptr_t AllowTeamChangeOnTouch = 0x1D8;
+    inline static constexpr uintptr_t AllowTeamChangeOnTouch = 0x3D;
     inline static constexpr uintptr_t Enabled = 0x1D9;
     inline static constexpr uintptr_t Neutral = 0x1DA;
     inline static constexpr uintptr_t ForcefieldDuration = 0x1D0;
@@ -189,21 +189,21 @@ struct SurfaceAppearance {
 };
 
 struct ParticleEmitter {
-    inline static constexpr uintptr_t Brightness = 0x204;
-    inline static constexpr uintptr_t LightEmission = 0x220;
-    inline static constexpr uintptr_t LightInfluence = 0x224;
-    inline static constexpr uintptr_t Texture = 0x1A8;
-    inline static constexpr uintptr_t ZOffset = 0x24C;
-    inline static constexpr uintptr_t Lifetime = 0x1DC;
-    inline static constexpr uintptr_t Rate = 0x230;
-    inline static constexpr uintptr_t Rotation = 0x1EC;
-    inline static constexpr uintptr_t RotSpeed = 0x1E4;
-    inline static constexpr uintptr_t Speed = 0x1F4;
-    inline static constexpr uintptr_t SpreadAngle = 0x1FC;
-    inline static constexpr uintptr_t Acceleration = 0x1C8;
-    inline static constexpr uintptr_t Drag = 0x208;
-    inline static constexpr uintptr_t TimeScale = 0x244;
-    inline static constexpr uintptr_t VelocityInheritance = 0x248;
+    inline static constexpr uintptr_t Brightness = 0x544;
+    inline static constexpr uintptr_t LightEmission = 0x560;
+    inline static constexpr uintptr_t LightInfluence = 0x564;
+    inline static constexpr uintptr_t Texture = 0x498;
+    inline static constexpr uintptr_t ZOffset = 0x58C;
+    inline static constexpr uintptr_t Lifetime = 0x50C;
+    inline static constexpr uintptr_t Rate = 0x570;
+    inline static constexpr uintptr_t Rotation = 0x51C;
+    inline static constexpr uintptr_t RotSpeed = 0x514;
+    inline static constexpr uintptr_t Speed = 0x524;
+    inline static constexpr uintptr_t SpreadAngle = 0x52C;
+    inline static constexpr uintptr_t Acceleration = 0x4E8;
+    inline static constexpr uintptr_t Drag = 0x548;
+    inline static constexpr uintptr_t TimeScale = 0x584;
+    inline static constexpr uintptr_t VelocityInheritance = 0x588;
 };
 
 struct Beam {
@@ -226,17 +226,17 @@ struct Player {
     inline static constexpr uintptr_t LocalPlayer = 0x118;
     inline static constexpr uintptr_t UserId = 0xB8;
     inline static constexpr uintptr_t DisplayName = 0x120;
-    inline static constexpr uintptr_t HealthDisplayDistance = 0x3A0;
-    inline static constexpr uintptr_t NameDisplayDistance = 0x3B0;
-    inline static constexpr uintptr_t ModelInstance = 0x2A0;
-    inline static constexpr uintptr_t Team = 0x2E0;
-    inline static constexpr uintptr_t TeamColor = 0x3B8;
-    inline static constexpr uintptr_t LocaleId = 0x100;
-    inline static constexpr uintptr_t AccountAge = 0x364;
-    inline static constexpr uintptr_t MinZoomDistance = 0x374;
-    inline static constexpr uintptr_t MaxZoomDistance = 0x370;
-    inline static constexpr uintptr_t CameraMode = 0x378;
-    inline static constexpr uintptr_t Mouse = 0x1278;
+    inline static constexpr uintptr_t HealthDisplayDistance = 0x3C0;
+    inline static constexpr uintptr_t NameDisplayDistance = 0x3D0;
+    inline static constexpr uintptr_t ModelInstance = 0x2C0;
+    inline static constexpr uintptr_t Team = 0x300;
+    inline static constexpr uintptr_t TeamColor = 0x3D8;
+    inline static constexpr uintptr_t LocaleId = 0x0;
+    inline static constexpr uintptr_t AccountAge = 0x384;
+    inline static constexpr uintptr_t MinZoomDistance = 0x394;
+    inline static constexpr uintptr_t MaxZoomDistance = 0x390;
+    inline static constexpr uintptr_t CameraMode = 0x398;
+    inline static constexpr uintptr_t Mouse = 0x1330;
 };
 
 struct Team {
@@ -250,7 +250,7 @@ struct Humanoid {
     inline static constexpr uintptr_t WalkspeedCheck = 0x39C;
     inline static constexpr uintptr_t JumpPower = 0x19C;
     inline static constexpr uintptr_t JumpHeight = 0x198;
-    inline static constexpr uintptr_t HipHeight = 0x188;
+    inline static constexpr uintptr_t HipHeight = 0x0;
     inline static constexpr uintptr_t MaxSlopeAngle = 0x1A4;
     inline static constexpr uintptr_t SeatPart = 0xF0;
     inline static constexpr uintptr_t HumanoidRootPart = 0x460;
@@ -297,17 +297,17 @@ struct VehicleSeat {
 };
 
 struct StatsItem {
-    inline static constexpr uintptr_t Value = 0xB93D;
+    inline static constexpr uintptr_t Value = 0x98;
 };
 
 struct Tool {
-    inline static constexpr uintptr_t Tooltip = 0x450;
-    inline static constexpr uintptr_t TextureId = 0x348;
-    inline static constexpr uintptr_t Grip = 0x494;
-    inline static constexpr uintptr_t Enabled = 0x4A1;
-    inline static constexpr uintptr_t CanBeDropped = 0x4A0;
-    inline static constexpr uintptr_t ManualActivationOnly = 0x4A2;
-    inline static constexpr uintptr_t RequiresHandle = 0x4A3;
+    inline static constexpr uintptr_t Tooltip = 0x458;
+    inline static constexpr uintptr_t TextureId = 0x350;
+    inline static constexpr uintptr_t Grip = 0x49C;
+    inline static constexpr uintptr_t Enabled = 0x4A9;
+    inline static constexpr uintptr_t CanBeDropped = 0x4A8;
+    inline static constexpr uintptr_t ManualActivationOnly = 0x4AA;
+    inline static constexpr uintptr_t RequiresHandle = 0x95;
 };
 
 struct Clothing {
@@ -323,8 +323,8 @@ struct CharacterMesh {
 };
 
 struct Camera {
-    inline static constexpr uintptr_t Position = 0xE4;
-    inline static constexpr uintptr_t Rotation = 0xC0;
+    inline static constexpr uintptr_t Position = 0x0;
+    inline static constexpr uintptr_t Rotation = 0x0;
     inline static constexpr uintptr_t CameraSubject = 0xB0;
     inline static constexpr uintptr_t FieldOfView = 0x128;
     inline static constexpr uintptr_t ImagePlaneDepth = 0x2D4;
@@ -337,7 +337,7 @@ struct BasePart {
     inline static constexpr uintptr_t Primitive = 0x178;
     inline static constexpr uintptr_t Transparency = 0x118;
     inline static constexpr uintptr_t Color3 = 0x11C;
-    inline static constexpr uintptr_t Shape = 0x1A0;
+    inline static constexpr uintptr_t Shape = 0x1C0;
     inline static constexpr uintptr_t Massless = 0x122;
     inline static constexpr uintptr_t CastShadow = 0x120;
     inline static constexpr uintptr_t Locked = 0x121;
@@ -364,14 +364,14 @@ struct PrimitiveFlags {
 };
 
 struct MeshPart {
-    inline static constexpr uintptr_t MeshId = 0x2F8;
-    inline static constexpr uintptr_t Texture = 0x328;
-    inline static constexpr uintptr_t MeshSize = 0x210;
+    inline static constexpr uintptr_t MeshId = 0x310;
+    inline static constexpr uintptr_t Texture = 0x340;
+    inline static constexpr uintptr_t MeshSize = 0x208;
 };
 
 struct Model {
-    inline static constexpr uintptr_t PrimaryPart = 0x240;
-    inline static constexpr uintptr_t Scale = 0x12C;
+    inline static constexpr uintptr_t PrimaryPart = 0x248;
+    inline static constexpr uintptr_t Scale = 0x134;
 };
 
 struct SpecialMesh {
@@ -394,7 +394,7 @@ struct WeldConstraint {
 };
 
 struct UnionOperation {
-    inline static constexpr uintptr_t AssetId = 0x2F8;
+    inline static constexpr uintptr_t AssetId = 0x310;
 };
 
 struct PlayerMouse {
@@ -403,10 +403,10 @@ struct PlayerMouse {
 };
 
 struct GuiObject {
-    inline static constexpr uintptr_t ScreenGui_Enabled = 0x40D;
+    inline static constexpr uintptr_t ScreenGui_Enabled = 0x0;
     inline static constexpr uintptr_t Position = 0x2A8;
     inline static constexpr uintptr_t Size = 0x2C8;
-    inline static constexpr uintptr_t Visible = 0x730;
+    inline static constexpr uintptr_t Visible = 0x72D;
     inline static constexpr uintptr_t Image = 0x670;
     inline static constexpr uintptr_t Text = 0xA30;
     inline static constexpr uintptr_t RichText = 0x7C8;
@@ -562,7 +562,7 @@ struct AnimationTrack {
     inline static constexpr uintptr_t Speed = 0xBC;
     inline static constexpr uintptr_t TimePosition = 0xC0;
     inline static constexpr uintptr_t Looped = 0xCD;
-    inline static constexpr uintptr_t IsPlaying = 0xA40;
+    inline static constexpr uintptr_t IsPlaying = 0xA48;
 };
 
 struct Animator {
