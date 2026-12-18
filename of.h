@@ -1,492 +1,618 @@
+#pragma once
 #include <cstdint>
-#include <Windows.h>
 
-static const uintptr_t roblox_base = reinterpret_cast<uintptr_t>(GetModuleHandleA(nullptr));
-static const uintptr_t hyperion_base = reinterpret_cast<uintptr_t>(GetModuleHandleA("RobloxPlayerBeta.dll"));
+inline constexpr const char* kRobloxVersion = "version-a6be0dc9d0dd480e";
 
-#define REBASE(x) ((x) + roblox_base)
-#define HREBASE(x) ((x) + hyperion_base)
+struct TaskScheduler {
+    inline static constexpr uintptr_t Pointer = 0x8F17A58;
+    inline static constexpr uintptr_t JobStart = 0xC8;
+    inline static constexpr uintptr_t JobEnd = 0xD0;
+    inline static constexpr uintptr_t JobName = 0x18;
+    inline static constexpr uintptr_t MaxFPS = 0x1000;
+};
 
-namespace Offsets
-{
-    inline constexpr const char* LiveChannel = "0.751.0.7511591";
-    inline constexpr const char* LiveHash = "version-dd5930ab197f4590";
+struct VisualEngine {
+    inline static constexpr uintptr_t Pointer = 0x8A07518;
+    inline static constexpr uintptr_t Dimensions = 0xB10;
+    inline static constexpr uintptr_t ViewMatrix = 0x1B0;
+    inline static constexpr uintptr_t RenderView = 0xC50;
+    inline static constexpr uintptr_t FakeDataModel = 0xAF0;
+};
 
-    namespace Hyperion
-    {
-        struct cfg {
-            inline static const uintptr_t address = HREBASE(0x24ce30);
-            inline static const uintptr_t bitmap = HREBASE(0x113e478);
-            inline static const uintptr_t fallback = HREBASE(0x24cdb0);
-            inline static const uintptr_t handler = HREBASE(0x1107a0);
+struct FakeDataModel {
+    inline static constexpr uintptr_t Pointer = 0x8F64F10;
+    inline static constexpr uintptr_t RealDataModel = 0x1F8;
+};
 
-            struct Offsets {
-                static constexpr uint8_t ByteShift = 15; // 0xf
-                static constexpr uint8_t PageShift = 12; // 0xc
-                static constexpr uint8_t BitMask = 7; // 0x7
-                static constexpr uint32_t PageSize = 0x1000; // 4096
-                static constexpr uint32_t PageMask = 0xfff; // 4095
-            };
-        };
-    } // namespace Hyperion
+struct RenderView {
+    inline static constexpr uintptr_t LightingValid = 0x0;
+    inline static constexpr uintptr_t SkyValid = 0x0;
+    inline static constexpr uintptr_t VisualEngine = 0x0;
+    inline static constexpr uintptr_t DeviceD3D11 = 0x0;
+};
 
-    namespace ScriptContext
-    {
-        inline constexpr uintptr_t IsRobloxScript = 0x130;
-        inline constexpr uintptr_t RequireBypass = 0xb58;
-        inline constexpr uintptr_t ToResume = 0xa78;
-        const uintptr_t Resume = REBASE(0x20e9fd0);
-        const uintptr_t ResumeParallelWaitingScripts = REBASE(0x20f2450);
-        const uintptr_t TaskQueue = REBASE(0x21797e0);
-        const uintptr_t whjs_step = REBASE(0x20e0f00);
-    } // namespace ScriptContext
+struct ScriptContext {
+    inline static constexpr uintptr_t RequireBypass = 0x0;
+};
 
-    namespace Connection
-    {
-        inline constexpr uintptr_t enabled = 0x20;
-        inline constexpr uintptr_t next = 0x10;
-        inline constexpr uintptr_t slot_wrapper = 0x30;
-        inline constexpr uintptr_t slot_wrapper_self = 0x38;
-    } // namespace Connection
+struct ModuleScript {
+    inline static constexpr uintptr_t IsCoreScript = 0x0;
+    inline static constexpr uintptr_t GUID = 0xB8;
+    inline static constexpr uintptr_t Hash = 0x0;
+    inline static constexpr uintptr_t ByteCode = 0x0;
+};
 
-    namespace Signal
-    {
-        inline constexpr uintptr_t slot = 0x30;
-        inline constexpr uintptr_t slot_wrapper = 0x38;
-        namespace Slot
-        {
-            inline constexpr uintptr_t isOnce = 0x95;
-            inline constexpr uintptr_t refs = 0x70;
-            namespace Refs
-            {
-                inline constexpr uintptr_t funcRefId = 0x14;
-                inline constexpr uintptr_t luaThread = 0x8;
-                inline constexpr uintptr_t luaThreadRefId = 0x10;
-            } // namespace Refs
+struct MouseService {
+    inline static constexpr uintptr_t SensitivityPointer = 0x0;
+    inline static constexpr uintptr_t InputObject = 0xE8;
+    inline static constexpr uintptr_t InputObject2 = 0xF8;
+    inline static constexpr uintptr_t MousePosition = 0xBC;
+};
 
-            namespace Wait
-            {
-                inline constexpr uintptr_t checkPtr = 0x10;
-                inline constexpr uintptr_t connRefs = 0x38;
-                inline constexpr uintptr_t connRefs2 = 0x40;
-                inline constexpr uintptr_t connRefs3 = 0x50;
-                inline constexpr uintptr_t threadRef = 0x20;
-                inline constexpr uintptr_t threadRefcon = 0x18;
-                inline constexpr uintptr_t threadRefcon2 = 0x8;
-                inline constexpr uintptr_t threadRefcon3 = 0x10;
-            } // namespace Wait
+struct PlayerConfigurer {
+    inline static constexpr uintptr_t Pointer = 0x0;
+};
 
-            namespace Wrapper
-            {
-                inline constexpr uintptr_t Ptr = 0x10;
-                inline constexpr uintptr_t funcid = 0x30;
-                inline constexpr uintptr_t secPtr = 0x18;
-                inline constexpr uintptr_t thirdPtr = 0x38;
-                inline constexpr uintptr_t thread = 0x28;
-                inline constexpr uintptr_t weak_obj_ref = 0x90;
-            } // namespace Wrapper
+struct Instance {
+    inline static constexpr uintptr_t This = 0x8;
+    inline static constexpr uintptr_t NameContainer = 0x68;
+    inline static constexpr uintptr_t Name = 0x0;
+    inline static constexpr uintptr_t ChildrenStart = 0x70;
+    inline static constexpr uintptr_t ChildrenEnd = 0x8;
+    inline static constexpr uintptr_t Parent = 0x60;
+    inline static constexpr uintptr_t ClassDescriptor = 0x18;
+    inline static constexpr uintptr_t ClassName = 0x8;
+    inline static constexpr uintptr_t ClassBase = 0x1B8;
+};
 
-        } // namespace Slot
+struct Misc {
+    inline static constexpr uintptr_t StringLength = 0x10;
+    inline static constexpr uintptr_t Adornee = 0xD8;
+    inline static constexpr uintptr_t Value = 0xA0;
+    inline static constexpr uintptr_t AnimationId = 0xA8;
+};
 
-    } // namespace Signal
+struct HandleAdornment {
+    inline static constexpr uintptr_t CFrame = 0x100;
+};
 
-    namespace Scripts
-    {
-        inline constexpr uintptr_t LocalBytecode = 0x178;
-        inline constexpr uintptr_t ModuleBytecode = 0x120;
-    } // namespace Scripts
+struct DataModel {
+    inline static constexpr uintptr_t PlaceId = 0x0;
+    inline static constexpr uintptr_t GameId = 0x0;
+    inline static constexpr uintptr_t CreatorId = 0x0;
+    inline static constexpr uintptr_t GameLoaded = 0x5B8;
+    inline static constexpr uintptr_t JobId = 0x108;
+    inline static constexpr uintptr_t Workspace = 0x168;
+    inline static constexpr uintptr_t ScriptContext = 0x440;
+    inline static constexpr uintptr_t PlaceVersion = 0x1BC;
+    inline static constexpr uintptr_t ServerIP = 0x5A0;
+    inline static constexpr uintptr_t ToRenderView1 = 0x1D8;
+    inline static constexpr uintptr_t ToRenderView2 = 0x8;
+    inline static constexpr uintptr_t ToRenderView3 = 0x28;
+    inline static constexpr uintptr_t PrimitiveCount = 0x1A5;
+};
 
-    namespace Bytecode
-    {
-        inline constexpr uintptr_t Pointer = 0x18;
-        inline constexpr uintptr_t Size = 0x28;
-    } // namespace Bytecode
+struct RunService {
+    inline static constexpr uintptr_t HeartbeatTask = 0x1F8;
+    inline static constexpr uintptr_t HeartbeatFPS = 0xDC;
+};
 
-    namespace Threads
-    {
-        inline constexpr uintptr_t weak_thread_live = 0x20;
-        inline constexpr uintptr_t weak_thread_live_thread = 0x8;
-        inline constexpr uintptr_t weak_thread_node = 0x180;
-        inline constexpr uintptr_t weak_thread_ref = 0x8;
-    } // namespace Threads
+struct RenderJob {
+    inline static constexpr uintptr_t RenderView = 0x1E0;
+    inline static constexpr uintptr_t FakeDataModel = 0x38;
+    inline static constexpr uintptr_t RealDataModel = 0x1F0;
+};
 
-    namespace RobloxThread
-    {
-        inline constexpr uintptr_t Capabilities = 0x30;
-        const uintptr_t GetCapabilities = REBASE(0x1dec9e0);
-        const uintptr_t GetLuaStateForInstance = REBASE(0x2018b00);
-        const uintptr_t GetTssSlot = REBASE(0x8840);
-        const uintptr_t IdentityPtr = REBASE(0x8a92788);
-        const uintptr_t KTable = REBASE(0x8a62ac0);
-        const uintptr_t rbxSpawn = REBASE(0x21a4990);
-    } // namespace RobloxThread
+struct Workspace {
+    inline static constexpr uintptr_t World = 0x408;
+    inline static constexpr uintptr_t ReadOnlyGravity = 0x9F8;
+    inline static constexpr uintptr_t DistributedGameTime = 0x4C8;
+    inline static constexpr uintptr_t CurrentCamera = 0x4A8;
+};
 
-    namespace Instance
-    {
-        inline constexpr uintptr_t BucketIndices = 0x10;
-        inline constexpr uintptr_t BucketMask = 0x38;
-        inline constexpr uintptr_t ClassDescriptor = 0x18;
-        inline constexpr uintptr_t HashLookup = 0xb4;
-        inline constexpr uintptr_t PropertyTable = 0x18;
-        const uintptr_t GetModuleFromVMStateMap = REBASE(0x2152950);
-        const uintptr_t GetValues = REBASE(0x1f64a40);
-        const uintptr_t SetParent = REBASE(0x1df8e70);
-        const uintptr_t WaitForChild = REBASE(0x15439a0);
-        const uintptr_t GetProperty = REBASE(0x1dead50);
-        const uintptr_t CastArgs = REBASE(0x1f670d0);
-        const uintptr_t HashLookup = REBASE(0x34f52b0);
-        const uintptr_t InternPropertyName = REBASE(0x34f4f60);
-        const uintptr_t LookupPropertyName = REBASE(0x34f5370);
-        const uintptr_t NameManagerPtr = REBASE(0x8afb488);
-    } // namespace Instance
+struct World {
+    inline static constexpr uintptr_t Gravity = 0x210;
+    inline static constexpr uintptr_t worldStepsPerSec = 0x870;
+    inline static constexpr uintptr_t FallenPartsDestroyHeight = 0x204;
+    inline static constexpr uintptr_t AirProperties = 0x228;
+    inline static constexpr uintptr_t Primitives = 0x298;
+};
 
-    namespace RbxTransport
-    {
-        const uintptr_t Encrypt = REBASE(0x2719de0);
-        const uintptr_t FailureFallback = REBASE(0x871e800);
-        namespace App
-        {
-            const uintptr_t Destructor = REBASE(0x264f7f0);
-            const uintptr_t RTTI = REBASE(0x7ce3fa0);
-            const uintptr_t Receive = REBASE(0x264a0e0);
-            const uintptr_t ReceiveMaxBytes = REBASE(0x264aa20);
-            const uintptr_t Send = REBASE(0x2649d70);
-            const uintptr_t VTable = REBASE(0x7574860);
-        } // namespace App
+struct AirProperties {
+    inline static constexpr uintptr_t AirDensity = 0x18;
+    inline static constexpr uintptr_t GlobalWind = 0x3C;
+};
 
-        namespace Client
-        {
-            const uintptr_t ChannelConfig = REBASE(0x45ec300);
-            const uintptr_t Destructor = REBASE(0x45ec500);
-            const uintptr_t RTTI = REBASE(0x7d8a2d0);
-            const uintptr_t Receive = REBASE(0x7d8a1d0);
-            const uintptr_t Send = REBASE(0x45ec620);
-            const uintptr_t VTable = REBASE(0x76192b8);
-        } // namespace Client
+struct Terrain {
+    inline static constexpr uintptr_t GrassLength = 0x1D8;
+    inline static constexpr uintptr_t WaterReflectance = 0x1E0;
+    inline static constexpr uintptr_t WaterTransparency = 0x1E4;
+    inline static constexpr uintptr_t WaterWaveSize = 0x1E8;
+    inline static constexpr uintptr_t WaterWaveSpeed = 0x1EC;
+    inline static constexpr uintptr_t WaterColor = 0x1C8;
+    inline static constexpr uintptr_t MaterialColors = 0x4A8;
+};
 
-        namespace Stream
-        {
-            const uintptr_t Create = REBASE(0x58ee560);
-            const uintptr_t Destroy = REBASE(0x2611460);
-        } // namespace Stream
+struct MaterialColors {
+    inline static constexpr uintptr_t Asphalt = 0x30;
+    inline static constexpr uintptr_t Basalt = 0x27;
+    inline static constexpr uintptr_t Brick = 0xF;
+    inline static constexpr uintptr_t Cobblestone = 0x33;
+    inline static constexpr uintptr_t Concrete = 0xC;
+    inline static constexpr uintptr_t CrackedLava = 0x2D;
+    inline static constexpr uintptr_t Glacier = 0x1B;
+    inline static constexpr uintptr_t Grass = 0x6;
+    inline static constexpr uintptr_t Ground = 0x2A;
+    inline static constexpr uintptr_t Ice = 0x36;
+    inline static constexpr uintptr_t LeafyGrass = 0x39;
+    inline static constexpr uintptr_t Limestone = 0x3F;
+    inline static constexpr uintptr_t Mud = 0x24;
+    inline static constexpr uintptr_t Pavement = 0x42;
+    inline static constexpr uintptr_t Rock = 0x18;
+    inline static constexpr uintptr_t Salt = 0x3C;
+    inline static constexpr uintptr_t Sand = 0x12;
+    inline static constexpr uintptr_t Sandstone = 0x21;
+    inline static constexpr uintptr_t Slate = 0x9;
+    inline static constexpr uintptr_t Snow = 0x1E;
+    inline static constexpr uintptr_t WoodPlanks = 0x15;
+};
 
-    } // namespace RbxTransport
+struct Sound {
+    inline static constexpr uintptr_t SoundId = 0xB0;
+    inline static constexpr uintptr_t RollOffMaxDistance = 0x100;
+    inline static constexpr uintptr_t RollOffMinDistance = 0x104;
+    inline static constexpr uintptr_t PlaybackSpeed = 0xFC;
+    inline static constexpr uintptr_t Volume = 0x110;
+    inline static constexpr uintptr_t SoundGroup = 0xD0;
+    inline static constexpr uintptr_t IsPlaying = 0x118;
+    inline static constexpr uintptr_t Looped = 0x115;
+};
 
-    namespace Raknet
-    {
-        const uintptr_t HandleConnectionState = REBASE(0x4e6a390);
-        const uintptr_t ProcessNetworkPacket = REBASE(0x3245400);
-        const uintptr_t Receive = REBASE(0x325ad60);
-        const uintptr_t RecvFromLoop = REBASE(0x3245fc0);
-        const uintptr_t ReportNetworkError = REBASE(0x4e66de0);
-        const uintptr_t Send = REBASE(0x3238f20);
-        const uintptr_t UpdateNetworkLoop = REBASE(0x3227a20);
-        const uintptr_t convertItemEnumToString = REBASE(0x4db1c90);
-        namespace RakPeer
-        {
-            const uintptr_t OnOpenConnectionReply1 = REBASE(0x32480e0);
-            const uintptr_t SendPacketsToSelf = REBASE(0x322e680);
-            const uintptr_t VTable = REBASE(0x75b0a90);
-            const uintptr_t setServerMachineAddress = REBASE(0x324e1d0);
-        } // namespace RakPeer
+struct SpawnLocation {
+    inline static constexpr uintptr_t AllowTeamChangeOnTouch = 0x3D;
+    inline static constexpr uintptr_t Enabled = 0x1D9;
+    inline static constexpr uintptr_t Neutral = 0x1DA;
+    inline static constexpr uintptr_t ForcefieldDuration = 0x1D0;
+    inline static constexpr uintptr_t TeamColor = 0x1D4;
+};
 
-    } // namespace Raknet
+struct SurfaceAppearance {
+    inline static constexpr uintptr_t AlphaMode = 0x1D8;
+    inline static constexpr uintptr_t Color = 0x1C0;
+    inline static constexpr uintptr_t ColorMap = 0xB0;
+    inline static constexpr uintptr_t EmissiveMaskContent = 0xE0;
+    inline static constexpr uintptr_t EmissiveStrength = 0x1DC;
+    inline static constexpr uintptr_t EmissiveTint = 0x1CC;
+    inline static constexpr uintptr_t MetalnessMap = 0x110;
+    inline static constexpr uintptr_t NormalMap = 0x140;
+    inline static constexpr uintptr_t RoughnessMap = 0x170;
+};
 
-    namespace FFlags
-    {
-        const uintptr_t BooleanType = REBASE(0x7679cc0);
-        const uintptr_t BooleanValueType = REBASE(0x7679ba8);
-        const uintptr_t GetFFlag = REBASE(0x4fd1c10);
-        const uintptr_t IntegerType = REBASE(0x767a008);
-        const uintptr_t IntegerValueType = REBASE(0x7679a90);
-        const uintptr_t SetFFlag = REBASE(0x4fd1110);
-        const uintptr_t Registry = REBASE(0x8b03b58);
-        const uintptr_t ValueGetSetIntVftable = REBASE(0x767a008);
-        const uintptr_t ValueGetSetDynamicIntVftable = REBASE(0x7679a90);
-        const uintptr_t ValueGetSetStringVftable = REBASE(0x7679dd8);
-        const uintptr_t ValueGetSetBoolVftable = REBASE(0x7679cc0);
-        const uintptr_t ValueGetSetDynamicBoolVftable = REBASE(0x7679ba8);
-        const uintptr_t ValueGetSetChannelVftable = REBASE(0x7679ef0);
+struct ParticleEmitter {
+    inline static constexpr uintptr_t Brightness = 0x544;
+    inline static constexpr uintptr_t LightEmission = 0x560;
+    inline static constexpr uintptr_t LightInfluence = 0x564;
+    inline static constexpr uintptr_t Texture = 0x498;
+    inline static constexpr uintptr_t ZOffset = 0x58C;
+    inline static constexpr uintptr_t Lifetime = 0x50C;
+    inline static constexpr uintptr_t Rate = 0x570;
+    inline static constexpr uintptr_t Rotation = 0x51C;
+    inline static constexpr uintptr_t RotSpeed = 0x514;
+    inline static constexpr uintptr_t Speed = 0x524;
+    inline static constexpr uintptr_t SpreadAngle = 0x52C;
+    inline static constexpr uintptr_t Acceleration = 0x4E8;
+    inline static constexpr uintptr_t Drag = 0x548;
+    inline static constexpr uintptr_t TimeScale = 0x584;
+    inline static constexpr uintptr_t VelocityInheritance = 0x588;
+};
 
-        namespace Reg
-        {
-            constexpr uintptr_t ListHead = 0x8;
-            constexpr uintptr_t Buckets = 0x18;
-            constexpr uintptr_t Mask = 0x30;
-            constexpr uintptr_t NodePrevLink = 0x8;
-            constexpr uintptr_t NodeNext = 0x0;
-            constexpr uintptr_t NodeKey = 0x10;
-            constexpr uintptr_t NodeEntry = 0x30;
-            constexpr uintptr_t EntryStorage = 0x20;
-            constexpr uintptr_t EntrySnapshot = 0x28;
-            constexpr size_t MaxFlags = 65536;
-        } // namespace Reg
-    } // namespace FFlags
+struct Beam {
+    inline static constexpr uintptr_t Brightness = 0x168;
+    inline static constexpr uintptr_t LightEmission = 0x174;
+    inline static constexpr uintptr_t LightInfluence = 0x178;
+    inline static constexpr uintptr_t Texture = 0x128;
+    inline static constexpr uintptr_t TextureLength = 0x184;
+    inline static constexpr uintptr_t TextureSpeed = 0x18C;
+    inline static constexpr uintptr_t ZOffset = 0x198;
+    inline static constexpr uintptr_t Attachment0 = 0x148;
+    inline static constexpr uintptr_t Attachment1 = 0x158;
+    inline static constexpr uintptr_t CurveSize0 = 0x16C;
+    inline static constexpr uintptr_t CurveSize1 = 0x170;
+    inline static constexpr uintptr_t Width0 = 0x190;
+    inline static constexpr uintptr_t Width1 = 0x194;
+};
 
-    namespace vft
-    {
-        const uintptr_t vftFuncScriptSlot0 = REBASE(0x7564fd0);
-        const uintptr_t vftFuncScriptSlot1 = REBASE(0x7565020);
-        const uintptr_t vftMessageScriptSlot = REBASE(0x7564e40);
-        const uintptr_t vftNetworkStream = REBASE(0x7560788);
-        const uintptr_t vftWaitScriptSlot = REBASE(0x7564dc0);
-    } // namespace vft
+struct Player {
+    inline static constexpr uintptr_t LocalPlayer = 0x118;
+    inline static constexpr uintptr_t UserId = 0xB8;
+    inline static constexpr uintptr_t DisplayName = 0x120;
+    inline static constexpr uintptr_t HealthDisplayDistance = 0x3C0;
+    inline static constexpr uintptr_t NameDisplayDistance = 0x3D0;
+    inline static constexpr uintptr_t ModelInstance = 0x2C0;
+    inline static constexpr uintptr_t Team = 0x300;
+    inline static constexpr uintptr_t TeamColor = 0x3D8;
+    inline static constexpr uintptr_t LocaleId = 0x0;
+    inline static constexpr uintptr_t AccountAge = 0x384;
+    inline static constexpr uintptr_t MinZoomDistance = 0x394;
+    inline static constexpr uintptr_t MaxZoomDistance = 0x390;
+    inline static constexpr uintptr_t CameraMode = 0x398;
+    inline static constexpr uintptr_t Mouse = 0x1330;
+};
 
-    namespace Luau
-    {
-        const uintptr_t ClientOnRecieve = REBASE(0x4d24480);
-        const uintptr_t call_binTM = REBASE(0x25576a0);
-        const uintptr_t currfuncname = REBASE(0x1f5a410);
-        const uintptr_t dumpgco = REBASE(0x2549b50);
-        const uintptr_t f_luaopen = REBASE(0x24cd230);
-        const uintptr_t freeblock = REBASE(0x254cef0);
-        const uintptr_t freechunk = REBASE(0x254c880);
-        const uintptr_t getfunc = REBASE(0x21a6020);
-        const uintptr_t index2addr = REBASE(0x24c0e60);
-        const uintptr_t loadsafe = REBASE(0x24e5000);
-        const uintptr_t luaB_assert = REBASE(0x2516780);
-        const uintptr_t luaB_error = REBASE(0x2511a90);
-        const uintptr_t luaB_gcinfo = REBASE(0x2514760);
-        const uintptr_t luaB_getfenv = REBASE(0x25135a0);
-        const uintptr_t luaB_getmetatable = REBASE(0x25129d0);
-        const uintptr_t luaB_newproxy = REBASE(0x2517380);
-        const uintptr_t luaB_next = REBASE(0x2515ce0);
-        const uintptr_t luaB_print = REBASE(0x2511640);
-        const uintptr_t luaB_rawequal = REBASE(0x2513890);
-        const uintptr_t luaB_rawget = REBASE(0x25139a0);
-        const uintptr_t luaB_rawlen = REBASE(0x25146c0);
-        const uintptr_t luaB_rawset = REBASE(0x2513f20);
-        const uintptr_t luaB_select = REBASE(0x2516830);
-        const uintptr_t luaB_setfenv = REBASE(0x2513660);
-        const uintptr_t luaB_setmetatable = REBASE(0x2512b60);
-        const uintptr_t luaB_tonumber = REBASE(0x2511700);
-        const uintptr_t luaB_tostring = REBASE(0x2517320);
-        const uintptr_t luaB_type = REBASE(0x2514780);
-        const uintptr_t luaB_typeof = REBASE(0x2515230);
-        const uintptr_t luaD_growstack = REBASE(0x24c1380);
-        const uintptr_t luaD_preparefinalize = REBASE(0x24c8850);
-        const uintptr_t luaD_rawrunprotected = REBASE(0x24c6e60);
-        const uintptr_t luaD_reallocstack = REBASE(0x24c1010);
-        const uintptr_t luaD_runfinalizers = REBASE(0x24c88e0);
-        const uintptr_t luaD_throw = REBASE(0x24c6e90);
-        const uintptr_t luaF_freeproto = REBASE(0x2552440);
-        const uintptr_t luaF_newproto = REBASE(0x2551570);
-        const uintptr_t luaG_aritherror = REBASE(0x24e2450);
-        const uintptr_t luaG_concaterror = REBASE(0x24e2400);
-        const uintptr_t luaG_forerrorL = REBASE(0x24e23c0);
-        const uintptr_t luaG_indexerror = REBASE(0x24e2570);
-        const uintptr_t luaG_methoderror = REBASE(0x24e2670);
-        const uintptr_t luaG_missingmembererror = REBASE(0x24e2600);
-        const uintptr_t luaG_ordererror = REBASE(0x24e24f0);
-        const uintptr_t luaG_pusherror = REBASE(0x24e26e0);
-        const uintptr_t luaG_readonlyerror = REBASE(0x24e26b0);
-        const uintptr_t luaG_runerrorL = REBASE(0x24e3180);
-        const uintptr_t luaG_typeerrorL = REBASE(0x24e2380);
-        const uintptr_t luaH_clone = REBASE(0x254f890);
-        const uintptr_t luaH_dummynode = REBASE(0x6c1b180);
-        const uintptr_t luaL_addlstring = REBASE(0x24da1c0);
-        const uintptr_t luaL_addvalue = REBASE(0x24da220);
-        const uintptr_t luaL_argerrorL = REBASE(0x24cf6e0);
-        const uintptr_t luaL_error = REBASE(0x24d0700);
-        const uintptr_t luaL_getmetafield = REBASE(0x24d3060);
-        const uintptr_t luaL_prepbuffsize = REBASE(0x24d9e20);
-        const uintptr_t luaL_requiref = REBASE(0x24d4ab0);
-        const uintptr_t luaL_tolstring = REBASE(0x24db9a0);
-        const uintptr_t luaL_typeerrorL = REBASE(0x24cf760);
-        const uintptr_t luaL_typename = REBASE(0x24d9310);
-        const uintptr_t luaM_free = REBASE(0x254c940);
-        const uintptr_t luaM_toobig = REBASE(0x254c820);
-        const uintptr_t luaO_nilobject = REBASE(0x6c1b2c8);
-        const uintptr_t luaO_pushfstring = REBASE(0x24c2300);
-        const uintptr_t luaR_defaultcreateobject = REBASE(0x2561b80);
-        const uintptr_t luaT_eventname = REBASE(0x6c1b210);
-        const uintptr_t luaT_objtypename = REBASE(0x255c350);
-        const uintptr_t luaT_typenames = REBASE(0x693cbd8);
-        const uintptr_t luaV_doarithimpl_TM_ADD = REBASE(0x2559df0);
-        const uintptr_t luaV_doarithimpl_TM_DIV = REBASE(0x255a430);
-        const uintptr_t luaV_doarithimpl_TM_IDIV = REBASE(0x255a6b0);
-        const uintptr_t luaV_doarithimpl_TM_MOD = REBASE(0x255a9b0);
-        const uintptr_t luaV_doarithimpl_TM_MUL = REBASE(0x255a1b0);
-        const uintptr_t luaV_doarithimpl_TM_POW = REBASE(0x255ab60);
-        const uintptr_t luaV_doarithimpl_TM_SUB = REBASE(0x2559fd0);
-        const uintptr_t luaV_doarithimpl_TM_UNM = REBASE(0x255ad10);
-        const uintptr_t luaV_gettable = REBASE(0x2555a80);
-        const uintptr_t luaV_prepareFORN = REBASE(0x2559490);
-        const uintptr_t luaV_tostring = REBASE(0x2552890);
-        const uintptr_t lua_createtable = REBASE(0x1542f00);
-        const uintptr_t lua_error = REBASE(0x24c5090);
-        const uintptr_t lua_exception = REBASE(0x24c6d00);
-        const uintptr_t lua_newstate = REBASE(0x24cf220);
-        const uintptr_t lua_pushfstringL = REBASE(0x24c2300);
-        const uintptr_t lua_resume = REBASE(0x2546a70);
-        const uintptr_t lua_setthreadfinalizer = REBASE(0x24c4a30);
-        const uintptr_t luau_execute = REBASE(0x24f7560);
-        const uintptr_t luau_execute_false = REBASE(0x2504920);
-        const uintptr_t luau_execute_true = REBASE(0x24f7dc0);
-        const uintptr_t newclasspage = REBASE(0x254d990);
-        const uintptr_t newpage = REBASE(0x254d030);
-        const uintptr_t printf = REBASE(0x1da75d0);
-        const uintptr_t pushfstring_nocheck = REBASE(0x25694b0);
-        const uintptr_t raiseerror = REBASE(0x4fb3c80);
-        const uintptr_t tag_error = REBASE(0x24cf850);
-    } // namespace Luau
+struct Team {
+    inline static constexpr uintptr_t BrickColor = 0xA0;
+};
 
-    namespace Task
-    {
-        const uintptr_t cancel = REBASE(0x21acc80);
-        const uintptr_t defer = REBASE(0x21abd00);
-        const uintptr_t spawn = REBASE(0x21ac1e0);
-        const uintptr_t wait = REBASE(0x21ac9f0);
-    } // namespace Task
+struct Humanoid {
+    inline static constexpr uintptr_t Health = 0x184;
+    inline static constexpr uintptr_t MaxHealth = 0x1A0;
+    inline static constexpr uintptr_t Walkspeed = 0x1C8;
+    inline static constexpr uintptr_t WalkspeedCheck = 0x39C;
+    inline static constexpr uintptr_t JumpPower = 0x19C;
+    inline static constexpr uintptr_t JumpHeight = 0x198;
+    inline static constexpr uintptr_t HipHeight = 0x0;
+    inline static constexpr uintptr_t MaxSlopeAngle = 0x1A4;
+    inline static constexpr uintptr_t SeatPart = 0xF0;
+    inline static constexpr uintptr_t HumanoidRootPart = 0x460;
+    inline static constexpr uintptr_t CameraOffset = 0x110;
+    inline static constexpr uintptr_t HealthDisplayDistance = 0x17C;
+    inline static constexpr uintptr_t NameDisplayDistance = 0x1A8;
+    inline static constexpr uintptr_t DisplayDistanceType = 0x174;
+    inline static constexpr uintptr_t HealthDisplayType = 0x180;
+    inline static constexpr uintptr_t NameOcclusion = 0x1AC;
+    inline static constexpr uintptr_t DisplayName = 0xA0;
+    inline static constexpr uintptr_t MoveDirection = 0x134;
+    inline static constexpr uintptr_t RigType = 0x1B8;
+    inline static constexpr uintptr_t Jump = 0x1D4;
+    inline static constexpr uintptr_t Sit = 0x1D6;
+    inline static constexpr uintptr_t PlatformStand = 0x1D5;
+    inline static constexpr uintptr_t UseJumpPower = 0x1D9;
+    inline static constexpr uintptr_t AutomaticScalingEnabled = 0x1CE;
+    inline static constexpr uintptr_t BreakJointsOnDeath = 0x1D0;
+    inline static constexpr uintptr_t EvaluateStateMachine = 0x1D1;
+    inline static constexpr uintptr_t RequiresNeck = 0x1D6;
+    inline static constexpr uintptr_t AutoJumpEnabled = 0x1CC;
+    inline static constexpr uintptr_t AutoRotate = 0x1CD;
+    inline static constexpr uintptr_t IsWalking = 0xA3E;
+    inline static constexpr uintptr_t MoveToPoint = 0x158;
+    inline static constexpr uintptr_t MoveToPart = 0x100;
+    inline static constexpr uintptr_t WalkTimer = 0x0;
+    inline static constexpr uintptr_t HumanoidState = 0x8A8;
+    inline static constexpr uintptr_t HumanoidStateID = 0x20;
+    inline static constexpr uintptr_t FloorMaterial = 0x178;
+    inline static constexpr uintptr_t TargetPoint = 0x140;
+    inline static constexpr uintptr_t PlatformStatePointer = 0x9387705E;
+};
 
-    namespace Actor
-    {
-        inline constexpr uintptr_t ParallelFlag = 0x53d; // too lazy to verify rn
-        inline constexpr uintptr_t Parent = 0x60;
-        inline constexpr uintptr_t WriteLock = 0x6d0; // too lazy to verify rn
-        const uintptr_t desynchronize = REBASE(0x21aafe0);
-        const uintptr_t synchronize = REBASE(0x21aaaa0);
-    } // namespace Actor
+struct Seat {
+    inline static constexpr uintptr_t Occupant = 0x200;
+};
 
-    namespace Signals
-    {
-        const uintptr_t FireAllClients = REBASE(0x3fe3f80);
-        const uintptr_t FireLeftMouseClick = REBASE(0x4731320);
-        const uintptr_t FireMouseClick = REBASE(0x47314c0);
-        const uintptr_t FireProximityPrompt = REBASE(0x3b5cc00);
-        const uintptr_t FireServer = REBASE(0x3fe3bd0);
-        const uintptr_t FireTouchInterest = REBASE(0x155f4d0);
-        const uintptr_t InvokeClient = REBASE(0x405b5c0);
-        const uintptr_t InvokeServer = REBASE(0x405f380);
-        const uintptr_t IsLegalSendEvent = REBASE(0x4ee0110);
-        const uintptr_t TouchInterest = REBASE(0xb5f460);
-    } // namespace Signals
+struct VehicleSeat {
+    inline static constexpr uintptr_t MaxSpeed = 0x210;
+    inline static constexpr uintptr_t SteerFloat = 0x214;
+    inline static constexpr uintptr_t ThrottleFloat = 0x218;
+    inline static constexpr uintptr_t Torque = 0x21C;
+    inline static constexpr uintptr_t TurnSpeed = 0x220;
+};
 
-    namespace coroutine
-    {
-        const uintptr_t create = REBASE(0x2542a60);
-        const uintptr_t running = REBASE(0x25432a0);
-        const uintptr_t status = REBASE(0x2541700);
-        const uintptr_t wrap = REBASE(0x2542fd0);
-        const uintptr_t yield = REBASE(0x2543240);
-        const uintptr_t isyieldable = REBASE(0x2543310);
-        const uintptr_t finally = REBASE(0x2544730);
-    } // namespace coroutine
+struct StatsItem {
+    inline static constexpr uintptr_t Value = 0x98;
+};
 
-    namespace bit32
-    {
-        const uintptr_t arshift = REBASE(0x25488c0);
-        const uintptr_t band = REBASE(0x25482e0);
-        const uintptr_t bnot = REBASE(0x2548590);
-        const uintptr_t bor = REBASE(0x2548390);
-        const uintptr_t bxor = REBASE(0x2548490);
-        const uintptr_t btest = REBASE(0x2548310);
-        const uintptr_t extract = REBASE(0x2548ce0);
-        const uintptr_t lrotate = REBASE(0x2548ad0);
-        const uintptr_t lshift = REBASE(0x25486b0);
-        const uintptr_t replace = REBASE(0x2548da0);
-        const uintptr_t rrotate = REBASE(0x2548b50);
-        const uintptr_t rshift = REBASE(0x25487b0);
-        const uintptr_t countlz = REBASE(0x2548ee0);
-        const uintptr_t countrz = REBASE(0x2549030);
-        const uintptr_t byteswap = REBASE(0x2549180);
-    } // namespace bit32
+struct Tool {
+    inline static constexpr uintptr_t Tooltip = 0x458;
+    inline static constexpr uintptr_t TextureId = 0x350;
+    inline static constexpr uintptr_t Grip = 0x49C;
+    inline static constexpr uintptr_t Enabled = 0x4A9;
+    inline static constexpr uintptr_t CanBeDropped = 0x4A8;
+    inline static constexpr uintptr_t ManualActivationOnly = 0x4AA;
+    inline static constexpr uintptr_t RequiresHandle = 0x95;
+};
 
-    namespace utf8
-    {
-        const uintptr_t offset = REBASE(0x251dcd0);
-        const uintptr_t codepoint = REBASE(0x251cd10);
-        const uintptr_t len = REBASE(0x251ca30);
-        const uintptr_t codes = REBASE(0x251e220);
-    } // namespace utf8
+struct Clothing {
+    inline static constexpr uintptr_t Template = 0xE8;
+    inline static constexpr uintptr_t Color3 = 0x108;
+};
 
-    namespace buffer
-    {
-        const uintptr_t create = REBASE(0x253b640);
-        const uintptr_t fromstring = REBASE(0x253b6f0);
-        const uintptr_t tostring = REBASE(0x253b7c0);
-        const uintptr_t readi8 = REBASE(0x253db60);
-        const uintptr_t readu8 = REBASE(0x253dcc0);
-        const uintptr_t readi16 = REBASE(0x253de20);
-        const uintptr_t readu16 = REBASE(0x253df80);
-        const uintptr_t readi32 = REBASE(0x253e0e0);
-        const uintptr_t readu32 = REBASE(0x253e240);
-        const uintptr_t readf32 = REBASE(0x253e3a0);
-        const uintptr_t readf64 = REBASE(0x253e510);
-        const uintptr_t writei8 = REBASE(0x253e670);
-        const uintptr_t writeu8 = REBASE(0x253e670);
-        const uintptr_t writei16 = REBASE(0x253e7f0);
-        const uintptr_t writeu16 = REBASE(0x253e7f0);
-        const uintptr_t writei32 = REBASE(0x253e970);
-        const uintptr_t writeu32 = REBASE(0x253e970);
-        const uintptr_t writef32 = REBASE(0x253eaf0);
-        const uintptr_t writef64 = REBASE(0x253ec80);
-        const uintptr_t readstring = REBASE(0x253c1c0);
-        const uintptr_t writestring = REBASE(0x253cd40);
-        const uintptr_t len = REBASE(0x253cfe0);
-        const uintptr_t copy = REBASE(0x253d090);
-        const uintptr_t fill = REBASE(0x253d380);
-        const uintptr_t readbits = REBASE(0x253d5d0);
-        const uintptr_t writebits = REBASE(0x253d810);
-    } // namespace buffer
+struct CharacterMesh {
+    inline static constexpr uintptr_t BaseTextureId = 0xB0;
+    inline static constexpr uintptr_t OverlayTextureId = 0x110;
+    inline static constexpr uintptr_t MeshId = 0xE0;
+    inline static constexpr uintptr_t BodyPart = 0x130;
+};
 
-    namespace os
-    {
-        const uintptr_t clock = REBASE(0x251fac0);
-        const uintptr_t date = REBASE(0x2522160);
-        const uintptr_t difftime = REBASE(0x2522a70);
-        const uintptr_t time = REBASE(0x2522860);
-    } // namespace os
+struct Camera {
+    inline static constexpr uintptr_t Position = 0x0;
+    inline static constexpr uintptr_t Rotation = 0x0;
+    inline static constexpr uintptr_t CameraSubject = 0xB0;
+    inline static constexpr uintptr_t FieldOfView = 0x128;
+    inline static constexpr uintptr_t ImagePlaneDepth = 0x2D4;
+    inline static constexpr uintptr_t CameraType = 0x120;
+    inline static constexpr uintptr_t Viewport = 0x284;
+    inline static constexpr uintptr_t ViewportSize = 0x2C4;
+};
 
-    namespace string
-    {
-        const uintptr_t byte = REBASE(0x2524c50);
-        const uintptr_t find = REBASE(0x2527480);
-        const uintptr_t format = REBASE(0x2529c70);
-        const uintptr_t gmatch = REBASE(0x2527870);
-        const uintptr_t gsub = REBASE(0x25292a0);
-        const uintptr_t len = REBASE(0x2522c20);
-        const uintptr_t lower = REBASE(0x2524070);
-        const uintptr_t match = REBASE(0x2527490);
-        const uintptr_t rep = REBASE(0x2524310);
-        const uintptr_t reverse = REBASE(0x2523f20);
-        const uintptr_t sub = REBASE(0x2522cd0);
-        const uintptr_t upper = REBASE(0x25241c0);
-        const uintptr_t split = REBASE(0x252a200);
-        const uintptr_t pack = REBASE(0x252d870);
-        const uintptr_t packsize = REBASE(0x252e1d0);
-        const uintptr_t unpack = REBASE(0x252e540);
-    } // namespace string
+struct BasePart {
+    inline static constexpr uintptr_t Primitive = 0x178;
+    inline static constexpr uintptr_t Transparency = 0x118;
+    inline static constexpr uintptr_t Color3 = 0x11C;
+    inline static constexpr uintptr_t Shape = 0x1C0;
+    inline static constexpr uintptr_t Massless = 0x122;
+    inline static constexpr uintptr_t CastShadow = 0x120;
+    inline static constexpr uintptr_t Locked = 0x121;
+    inline static constexpr uintptr_t Reflectance = 0xF4;
+};
 
-    namespace vector
-    {
-        const uintptr_t create = REBASE(0x2531d70);
-        const uintptr_t magnitude = REBASE(0x2531f20);
-        const uintptr_t normalize = REBASE(0x2532010);
-        const uintptr_t cross = REBASE(0x25320f0);
-        const uintptr_t dot = REBASE(0x25321c0);
-        const uintptr_t angle = REBASE(0x25322c0);
-        const uintptr_t floor = REBASE(0x2532550);
-        const uintptr_t ceil = REBASE(0x25325f0);
-        const uintptr_t abs = REBASE(0x2532690);
-        const uintptr_t sign = REBASE(0x2532700);
-        const uintptr_t clamp = REBASE(0x25327c0);
-        const uintptr_t max = REBASE(0x2532a50);
-        const uintptr_t min = REBASE(0x2532930);
-        const uintptr_t lerp = REBASE(0x2532d00);
-    } // namespace vector
+struct Primitive {
+    inline static constexpr uintptr_t Position = 0xD4;
+    inline static constexpr uintptr_t Validate = 0x6;
+    inline static constexpr uintptr_t Owner = 0x220;
+    inline static constexpr uintptr_t Size = 0x1C4;
+    inline static constexpr uintptr_t Rotation = 0xB0;
+    inline static constexpr uintptr_t Flags = 0x1BE;
+    inline static constexpr uintptr_t Material = 0x256;
+    inline static constexpr uintptr_t AssemblyLinearVelocity = 0xE0;
+    inline static constexpr uintptr_t AssemblyAngularVelocity = 0xEC;
+};
 
-    namespace debug
-    {
-        const uintptr_t info = REBASE(0x253f330);
-        const uintptr_t traceback = REBASE(0x2541510);
-    } // namespace debug
+struct PrimitiveFlags {
+    inline static constexpr uintptr_t Anchored = 0x2;
+    inline static constexpr uintptr_t CanCollide = 0x8;
+    inline static constexpr uintptr_t CanTouch = 0x10;
+    inline static constexpr uintptr_t CanQuery = 0x20;
+};
 
-    const uintptr_t OpcodeLookupTable = REBASE(0x77e8880);
-    const uintptr_t OpcodeDecodeTable = REBASE(0x77ebdf0);
-    const uintptr_t FLogHookPtr = REBASE(0x8b05e08);
-    const uintptr_t CrashPadPtr = REBASE(0x8a858d0);
-    const uintptr_t CrashPtr = REBASE(0x8b05cc8);
-    const uintptr_t RobloxLogCrash = REBASE(0x4fb0da0);
-    const uintptr_t ConnectionDisconnect = REBASE(0x1fd8060);
-} // namespace Offsets
+struct MeshPart {
+    inline static constexpr uintptr_t MeshId = 0x310;
+    inline static constexpr uintptr_t Texture = 0x340;
+    inline static constexpr uintptr_t MeshSize = 0x208;
+};
+
+struct Model {
+    inline static constexpr uintptr_t PrimaryPart = 0x248;
+    inline static constexpr uintptr_t Scale = 0x134;
+};
+
+struct SpecialMesh {
+    inline static constexpr uintptr_t Scale = 0xAC;
+    inline static constexpr uintptr_t MeshId = 0xE0;
+};
+
+struct Attachment {
+    inline static constexpr uintptr_t Position = 0xAC;
+};
+
+struct JointInstance {
+    inline static constexpr uintptr_t Part0 = 0x100;
+    inline static constexpr uintptr_t Part1 = 0x110;
+};
+
+struct WeldConstraint {
+    inline static constexpr uintptr_t Part0 = 0xA0;
+    inline static constexpr uintptr_t Part1 = 0xB0;
+};
+
+struct UnionOperation {
+    inline static constexpr uintptr_t AssetId = 0x310;
+};
+
+struct PlayerMouse {
+    inline static constexpr uintptr_t Workspace = 0x138;
+    inline static constexpr uintptr_t Icon = 0xB0;
+};
+
+struct GuiObject {
+    inline static constexpr uintptr_t ScreenGui_Enabled = 0x0;
+    inline static constexpr uintptr_t Position = 0x2A8;
+    inline static constexpr uintptr_t Size = 0x2C8;
+    inline static constexpr uintptr_t Visible = 0x72D;
+    inline static constexpr uintptr_t Image = 0x670;
+    inline static constexpr uintptr_t Text = 0xA30;
+    inline static constexpr uintptr_t RichText = 0x7C8;
+    inline static constexpr uintptr_t BackgroundColor3 = 0x2D8;
+    inline static constexpr uintptr_t BorderColor3 = 0x2E4;
+    inline static constexpr uintptr_t TextColor3 = 0xAE0;
+    inline static constexpr uintptr_t LayoutOrder = 0x314;
+    inline static constexpr uintptr_t ZIndex = 0x33C;
+    inline static constexpr uintptr_t BackgroundTransparency = 0x2E4;
+    inline static constexpr uintptr_t Rotation = 0xD0;
+};
+
+struct GuiBase2D {
+    inline static constexpr uintptr_t AbsoluteSize = 0x0;
+    inline static constexpr uintptr_t AbsolutePosition = 0xF4;
+    inline static constexpr uintptr_t AbsoluteRotation = 0xD0;
+};
+
+struct UserInputService {
+    inline static constexpr uintptr_t WindowInputState = 0x288;
+};
+
+struct WindowInputState {
+    inline static constexpr uintptr_t CurrentTextBox = 0x48;
+    inline static constexpr uintptr_t CapsLock = 0x40;
+};
+
+struct Textures {
+    inline static constexpr uintptr_t Decal_Texture = 0x1C8;
+    inline static constexpr uintptr_t Texture_Texture = 0x1C8;
+};
+
+struct Lighting {
+    inline static constexpr uintptr_t ClockTime = 0xB0;
+    inline static constexpr uintptr_t Brightness = 0x100;
+    inline static constexpr uintptr_t EnvironmentDiffuseScale = 0x104;
+    inline static constexpr uintptr_t EnvironmentSpecularScale = 0x108;
+    inline static constexpr uintptr_t FogStart = 0x118;
+    inline static constexpr uintptr_t FogEnd = 0x114;
+    inline static constexpr uintptr_t FogColor = 0xDC;
+    inline static constexpr uintptr_t Ambient = 0xB8;
+    inline static constexpr uintptr_t OutdoorAmbient = 0xE8;
+    inline static constexpr uintptr_t ColorShift_Bottom = 0xC4;
+    inline static constexpr uintptr_t ColorShift_Top = 0xD0;
+    inline static constexpr uintptr_t ExposureCompensation = 0x10C;
+    inline static constexpr uintptr_t GeographicLatitude = 0x11C;
+    inline static constexpr uintptr_t LightColor = 0x14C;
+    inline static constexpr uintptr_t GradientTop = 0x140;
+    inline static constexpr uintptr_t LightDirection = 0x158;
+    inline static constexpr uintptr_t GradientBottom = 0x180;
+    inline static constexpr uintptr_t GlobalShadows = 0x132;
+    inline static constexpr uintptr_t MoonPosition = 0x174;
+    inline static constexpr uintptr_t SunPosition = 0x168;
+    inline static constexpr uintptr_t Source = 0x164;
+    inline static constexpr uintptr_t Sky = 0x1B8;
+};
+
+struct Sky {
+    inline static constexpr uintptr_t SkyboxBk = 0xE0;
+    inline static constexpr uintptr_t SkyboxDn = 0x110;
+    inline static constexpr uintptr_t SkyboxFt = 0x140;
+    inline static constexpr uintptr_t SkyboxLf = 0x170;
+    inline static constexpr uintptr_t SkyboxRt = 0x1A0;
+    inline static constexpr uintptr_t SkyboxUp = 0x1D0;
+    inline static constexpr uintptr_t SunAngularSize = 0x224;
+    inline static constexpr uintptr_t MoonAngularSize = 0x22C;
+    inline static constexpr uintptr_t SunTextureId = 0x200;
+    inline static constexpr uintptr_t MoonTextureId = 0xB0;
+    inline static constexpr uintptr_t SkyboxOrientation = 0x220;
+    inline static constexpr uintptr_t StarCount = 0x230;
+};
+
+struct Atmosphere {
+    inline static constexpr uintptr_t Density = 0xB8;
+    inline static constexpr uintptr_t Offset = 0xC4;
+    inline static constexpr uintptr_t Color = 0xA0;
+    inline static constexpr uintptr_t Decay = 0xAC;
+    inline static constexpr uintptr_t Glare = 0xBC;
+    inline static constexpr uintptr_t Haze = 0xC0;
+};
+
+struct BloomEffect {
+    inline static constexpr uintptr_t Intensity = 0xA0;
+    inline static constexpr uintptr_t Size = 0xA4;
+    inline static constexpr uintptr_t Threshold = 0xA8;
+    inline static constexpr uintptr_t Enabled = 0x98;
+};
+
+struct DepthOfFieldEffect {
+    inline static constexpr uintptr_t FocusDistance = 0xA4;
+    inline static constexpr uintptr_t FarIntensity = 0xA0;
+    inline static constexpr uintptr_t NearIntensity = 0xAC;
+    inline static constexpr uintptr_t InFocusRadius = 0xA8;
+    inline static constexpr uintptr_t Enabled = 0x98;
+};
+
+struct SunRaysEffect {
+    inline static constexpr uintptr_t Intensity = 0xA0;
+    inline static constexpr uintptr_t Spread = 0xA4;
+    inline static constexpr uintptr_t Enabled = 0x98;
+};
+
+struct ColorCorrectionEffect {
+    inline static constexpr uintptr_t Brightness = 0xDC;
+    inline static constexpr uintptr_t Contrast = 0xE4;
+    inline static constexpr uintptr_t TintColor = 0xD0;
+    inline static constexpr uintptr_t Enabled = 0x98;
+};
+
+struct ColorGradingEffect {
+    inline static constexpr uintptr_t TonemapperPreset = 0xA0;
+    inline static constexpr uintptr_t Enabled = 0x98;
+};
+
+struct BlurEffect {
+    inline static constexpr uintptr_t Size = 0xA0;
+    inline static constexpr uintptr_t Enabled = 0x98;
+};
+
+struct ProximityPrompt {
+    inline static constexpr uintptr_t ActionText = 0x98;
+    inline static constexpr uintptr_t ObjectText = 0xB8;
+    inline static constexpr uintptr_t HoldDuration = 0x108;
+    inline static constexpr uintptr_t MaxActivationDistance = 0x110;
+    inline static constexpr uintptr_t KeyCode = 0x10C;
+    inline static constexpr uintptr_t GamepadKeyCode = 0x104;
+    inline static constexpr uintptr_t Enabled = 0x11E;
+    inline static constexpr uintptr_t RequiresLineOfSight = 0x11F;
+};
+
+struct ClickDetector {
+    inline static constexpr uintptr_t MaxActivationDistance = 0xD0;
+    inline static constexpr uintptr_t MouseIcon = 0xB0;
+};
+
+struct DragDetector {
+    inline static constexpr uintptr_t ReferenceInstance = 0x1B8;
+    inline static constexpr uintptr_t MaxActivationDistance = 0xD0;
+    inline static constexpr uintptr_t MaxDragAngle = 0x270;
+    inline static constexpr uintptr_t MaxDragTranslation = 0x234;
+    inline static constexpr uintptr_t MinDragAngle = 0x27C;
+    inline static constexpr uintptr_t MinDragTranslation = 0x240;
+    inline static constexpr uintptr_t ActivatedCursorIcon = 0x188;
+    inline static constexpr uintptr_t CursorIcon = 0xB0;
+    inline static constexpr uintptr_t MaxForce = 0x274;
+    inline static constexpr uintptr_t MaxTorque = 0x278;
+    inline static constexpr uintptr_t Responsiveness = 0x288;
+};
+
+struct AnimationTrack {
+    inline static constexpr uintptr_t Animation = 0xA0;
+    inline static constexpr uintptr_t Animator = 0xF8;
+    inline static constexpr uintptr_t Speed = 0xBC;
+    inline static constexpr uintptr_t TimePosition = 0xC0;
+    inline static constexpr uintptr_t Looped = 0xCD;
+    inline static constexpr uintptr_t IsPlaying = 0xA48;
+};
+
+struct Animator {
+    inline static constexpr uintptr_t ActiveAnimations = 0x920;
+};
+
+struct LocalScript {
+    inline static constexpr uintptr_t GUID = 0xB8;
+    inline static constexpr uintptr_t Hash = 0x188;
+    inline static constexpr uintptr_t ByteCode = 0x0;
+};
+
+struct ByteCode {
+    inline static constexpr uintptr_t Size = 0x28;
+    inline static constexpr uintptr_t Pointer = 0x18;
+};
+
+struct Script {
+    inline static constexpr uintptr_t GUID = 0xB8;
+    inline static constexpr uintptr_t Hash = 0x188;
+    inline static constexpr uintptr_t ByteCode = 0x0;
+};
+
+struct MeshContentProvider {
+    inline static constexpr uintptr_t LRUHolder = 0xC0;
+};
+
+struct LRUHolder {
+    inline static constexpr uintptr_t MemEnforcedLRUCache = 0x20;
+};
+
+struct MemEnforcedLRUCache {
+    inline static constexpr uintptr_t Head = 0x8;
+};
+
+struct LRUNode {
+    inline static constexpr uintptr_t Next = 0x0;
+    inline static constexpr uintptr_t AssetID = 0x10;
+    inline static constexpr uintptr_t CachedItem = 0x38;
+};
+
+struct CachedItem {
+    inline static constexpr uintptr_t FileMeshData = 0x28;
+};
+
+struct FileMeshData {
+    inline static constexpr uintptr_t AABBMin = 0x180;
+    inline static constexpr uintptr_t AABBMax = 0x18C;
+    inline static constexpr uintptr_t Vertices = 0x0;
+    inline static constexpr uintptr_t VerticesEnd = 0x8;
+    inline static constexpr uintptr_t Faces = 0x30;
+    inline static constexpr uintptr_t FacesEnd = 0x38;
+};
